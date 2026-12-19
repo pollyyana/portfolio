@@ -20,7 +20,29 @@ class ContactSection extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isDesktop = constraints.maxWidth >= 768;
+        final isCompact = constraints.maxWidth < 768;
         final year = DateTime.now().year;
+
+        final contactButtons = [
+          _ContactButton(
+            icon: Icons.mail_outline_rounded,
+            label: isCompact ? 'e-mail' : _email,
+            compact: isCompact,
+            onTap: () => _launch(Uri(scheme: 'mailto', path: _email)),
+          ),
+          _ContactButton(
+            icon: Icons.code_rounded,
+            label: 'github',
+            compact: isCompact,
+            onTap: () => _launch(Uri.parse(_githubUrl)),
+          ),
+          _ContactButton(
+            icon: Icons.work_outline_rounded,
+            label: 'linkedin',
+            compact: isCompact,
+            onTap: () => _launch(Uri.parse(_linkedinUrl)),
+          ),
+        ];
 
         return Center(
           child: ConstrainedBox(
@@ -43,55 +65,32 @@ class ContactSection extends StatelessWidget {
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(20),
-                      child: AspectRatio(
-                        aspectRatio: 1584 / 396,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Image.asset(
-                              'assets/capa_contato.png',
-                              fit: BoxFit.cover,
-                              alignment: Alignment.center,
-                            ),
-                            Positioned(
-                              left: 16,
-                              right: 16,
-                              bottom: 10,
-                              child: Wrap(
-                                alignment: WrapAlignment.center,
-                                spacing: 10,
-                                runSpacing: 10,
+                      child: isCompact
+                          ? _MobileContactCard(buttons: contactButtons)
+                          : AspectRatio(
+                              aspectRatio: 1584 / 396,
+                              child: Stack(
+                                fit: StackFit.expand,
                                 children: [
-                                  _ContactButton(
-                                    icon: Icons.mail_outline_rounded,
-                                    label: _email,
-                                    onTap: () => _launch(
-                                      Uri(
-                                        scheme: 'mailto',
-                                        path: _email,
-                                      ),
-                                    ),
+                                  Image.asset(
+                                    'assets/capa_contato.png',
+                                    fit: BoxFit.cover,
+                                    alignment: Alignment.center,
                                   ),
-                                  _ContactButton(
-                                    icon: Icons.code_rounded,
-                                    label: 'github',
-                                    onTap: () => _launch(
-                                      Uri.parse(_githubUrl),
-                                    ),
-                                  ),
-                                  _ContactButton(
-                                    icon: Icons.work_outline_rounded,
-                                    label: 'linkedin',
-                                    onTap: () => _launch(
-                                      Uri.parse(_linkedinUrl),
+                                  Positioned(
+                                    left: 16,
+                                    right: 16,
+                                    bottom: 10,
+                                    child: Wrap(
+                                      alignment: WrapAlignment.center,
+                                      spacing: 10,
+                                      runSpacing: 10,
+                                      children: contactButtons,
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-                          ],
-                        ),
-                      ),
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -120,16 +119,55 @@ class ContactSection extends StatelessWidget {
   }
 }
 
+/// No mobile a capa 4:1 fica baixa demais para botões em cima da arte.
+class _MobileContactCard extends StatelessWidget {
+  const _MobileContactCard({required this.buttons});
+
+  final List<Widget> buttons;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AspectRatio(
+          aspectRatio: 1584 / 396,
+          child: Image.asset(
+            'assets/capa_contato.png',
+            fit: BoxFit.cover,
+            alignment: Alignment.center,
+          ),
+        ),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+          color: AppColors.overlayDarker,
+          child: Row(
+            children: [
+              for (var i = 0; i < buttons.length; i++) ...[
+                if (i > 0) const SizedBox(width: 8),
+                Expanded(child: buttons[i]),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _ContactButton extends StatelessWidget {
   const _ContactButton({
     required this.icon,
     required this.label,
     required this.onTap,
+    this.compact = false,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -137,34 +175,40 @@ class _ContactButton extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(compact ? 8 : 10),
         child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 12,
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 8 : 20,
+            vertical: compact ? 8 : 12,
           ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(compact ? 8 : 10),
             color: AppColors.overlayDark,
             border: Border.all(
               color: AppColors.borderMedium,
             ),
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: compact ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 icon,
-                size: 18,
+                size: compact ? 15 : 18,
                 color: AppColors.textPrimary,
               ),
-              const SizedBox(width: 10),
-              Text(
-                label,
-                style: const TextStyle(
-                  fontFamily: 'monospace',
-                  fontSize: 14,
-                  color: AppColors.textPrimary,
+              SizedBox(width: compact ? 6 : 10),
+              Flexible(
+                child: Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: compact ? 11 : 14,
+                    color: AppColors.textPrimary,
+                  ),
                 ),
               ),
             ],
