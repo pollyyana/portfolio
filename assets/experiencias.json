@@ -1,0 +1,113 @@
+{
+  "experiences": [
+    {
+      "type": "work",
+      "period": "Ago 2026 – Atual",
+      "title": "Desenvolvedora Flutter",
+      "location": "act digital · Remoto · Tempo integral",
+      "description": "Atuação no Design System mobile do Banco BV, base de componentes usada pelos apps Android e iOS do banco, com componentes de animações, acessibilidade e consistência visual.",
+      "highlights": [
+        "Documentação dos componentes no Showroom do Design System, mantida em dia com o código.",
+        "Criação de um kit de automação com agentes de IA no Cursor (skills, rules e comandos customizados) para reduzir o tempo gasto em manter a documentação atualizada.",
+        "Migração para Flutter 3.50 / Dart 3.14: testes e preparação com o kit de IA, atualização de bibliotecas e ajuste das regras do analyzer e das verificações de CI.",
+        "Uso diário de agentes de IA para gerar código, refatorar e revisar."
+      ],
+      "tags": ["Flutter", "Design System", "Banco BV", "Acessibilidade", "CI", "IA", "Cursor"]
+    },
+    {
+      "type": "work",
+      "period": "Jun 2026 – Set 2026",
+      "title": "Desenvolvedora Flutter — Freelancer",
+      "location": "Gabuldev · Freelance",
+      "description": "Atuação em dois produtos Flutter em paralelo, de segmentos distintos: painel administrativo e plataforma de venda de cursos de bem-estar em formato de blog.",
+      "highlights": [
+        "Sugestões de melhorias no front-end e trabalho nos ajustes.",
+        "Produto de cursos: correção de falhas de acesso a conteúdo e de atualização de versão; reestruturação da organização de conteúdos e da emissão de relatórios em PDF no painel.",
+        "App de ponto: desenvolvimento da área de dados do colaborador, com mapa e integração de API; implementação da responsividade das telas de sincronização e histórico."
+      ],
+      "tags": ["Flutter", "REST API", "Responsividade", "PDF"]
+    },
+    {
+      "type": "work",
+      "period": "Nov 2025 – Mai 2026",
+      "title": "Desenvolvedora Mobile Flutter — Arquiteta do Projeto",
+      "location": "GS3 Tecnologia · Brasília, DF · Presencial",
+      "description": "Desenvolvimento de aplicações mobile corporativas em Flutter para o setor bancário, incluindo soluções para o BRB (Banco de Brasília), com foco em segurança, robustez e usabilidade.",
+      "highlights": [
+        "Desenvolvimento e manutenção de aplicações mobile do zero até a produção.",
+        "Desenvolvimento e implementação de arquiteturas modulares e escaláveis em Flutter.",
+        "Gerenciamento de estado com Provider, garantindo organização, manutenção e performance.",
+        "Integração com APIs REST e participação em projetos corporativos com foco em segurança e usabilidade.",
+        "Aplicação de Inteligência Artificial e prompt engineering para otimizar fluxos e acelerar entregas."
+      ],
+      "tags": ["Flutter", "Dart", "Provider", "Arquitetura Modular", "REST API", "Setor bancário", "BRB"]
+    },
+    {
+      "type": "work",
+      "period": "Jan 2021 – Nov 2025",
+      "title": "Desenvolvedora Flutter — Freelancer",
+      "location": "Autônoma · Brasília, DF · Remoto",
+      "description": "Desenvolvimento independente de aplicações mobile e web com Flutter e Dart, do zero à entrega ao cliente, com atendimento sob demanda a clientes e parceiros.",
+      "highlights": [
+        "Levantamento de requisitos e proposição de soluções técnicas para novos projetos junto a potenciais clientes.",
+        "Consolidação de boas práticas de arquitetura e organização de código ao longo dos projetos.",
+        "Acompanhamento constante da evolução do ecossistema Flutter e adoção de novas ferramentas."
+      ],
+      "tags": ["Flutter", "Dart", "Mobile", "Web", "Arquitetura"]
+    },
+    {
+      "type": "work",
+      "period": "Jul 2019 – Jul 2020",
+      "title": "Desenvolvedora Web — Pioneira na Adoção do Flutter",
+      "location": "Serpro · Brasília, DF · Estágio",
+      "description": "Estágio em desenvolvimento web no projeto Cloud Serpro (gerenciamento de recursos em nuvem), com protagonismo na introdução do Flutter internamente.",
+      "highlights": [
+        "Primeira a identificar, estudar e propor a adoção do Flutter no Serpro, quando a tecnologia ainda era emergente e pouco conhecida no mercado brasileiro.",
+        "Apresentação interna do Flutter para as equipes técnicas, defendendo seu potencial como interface entre aplicação e usuários.",
+        "Exploração prática do Flutter para otimizar o tempo de resposta de sistemas legados."
+      ],
+      "tags": ["Flutter", "Cloud", "Desenvolvimento Web"]
+    },
+    {
+      "type": "work",
+      "period": "Set 2018 – Jul 2019",
+      "title": "Desenvolvedora / Consultora Técnica",
+      "location": "Ministério da Cultura · Brasília, DF · Estágio",
+      "description": "Atuação no Sistema Nacional da Cultura (SNC), plataforma de gestão de políticas públicas culturais desenvolvida em Python, Django e PostgreSQL.",
+      "highlights": [
+        "Início da atuação como elo entre cliente e equipe técnica, coletando demandas e alinhando expectativas no dia a dia.",
+        "Migração gradual para o time de TI, passando a atuar diretamente no desenvolvimento e manutenção de funcionalidades do sistema SNC.",
+        "Alterações e melhorias no código Python e Django conforme demandas levantadas junto ao cliente.",
+        "Evolução de perfil comunicação/negócio para perfil técnico/desenvolvimento ao longo do estágio."
+      ],
+      "tags": ["Python", "Django", "PostgreSQL"]
+    },
+    {
+      "type": "education",
+      "period": "Jan 2023 – presente",
+      "title": "Especialização Contínua em Flutter e Desenvolvimento Mobile",
+      "location": "Academia do Flutter",
+      "description": "Aperfeiçoamento contínuo em Flutter, arquitetura limpa e padrões do ecossistema mobile, acompanhando a evolução da tecnologia.",
+      "highlights": [],
+      "tags": ["Flutter", "Arquitetura", "Mobile"]
+    },
+    {
+      "type": "education",
+      "period": "2018 – 2020",
+      "title": "Tecnólogo em Análise e Desenvolvimento de Sistemas",
+      "location": "Universidade Paulista (UNIP)",
+      "description": "Formação superior em análise e desenvolvimento de sistemas, com base em lógica, programação e engenharia de software.",
+      "highlights": [],
+      "tags": []
+    },
+    {
+      "type": "education",
+      "period": "Concluído",
+      "title": "Inglês Intermediário",
+      "location": "CIL Gama",
+      "description": "Curso de idiomas com foco em leitura técnica e comunicação em inglês intermediário.",
+      "highlights": [],
+      "tags": ["Inglês"]
+    }
+  ]
+}

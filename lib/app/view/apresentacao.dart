@@ -1,8 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/app/core/theme/color_theme.dart';
 import 'package:portfolio/app/core/theme/pbutton_theme.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class Apresentacao extends StatelessWidget {
-  const Apresentacao({super.key});
+  const Apresentacao({
+    super.key,
+    this.onVerProjetosTap,
+  });
+
+  final VoidCallback? onVerProjetosTap;
+
+  Future<void> _downloadCv() async {
+    await launchUrl(
+      Uri.parse('/cv/pollyana_medeiros_flutter.pdf'),
+      mode: LaunchMode.externalApplication,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +41,7 @@ class Apresentacao extends StatelessWidget {
               child: const Text(
                 '🚀 Disponível para oportunidades',
                 style: TextStyle(
-                  color: Colors.deepPurpleAccent,
+                  color: AppColors.accent,
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                 ),
@@ -43,16 +57,16 @@ class Apresentacao extends StatelessWidget {
                   TextSpan(
                     text: 'Pollyana Medeiros\n',
                     style: TextStyle(
-                      color: const Color(0xFFE8EEFF),
+                      color: AppColors.textPrimary,
                       fontSize: isMobile ? 42 : 68,
                       fontWeight: FontWeight.w800,
                       height: 1,
                     ),
                   ),
                   TextSpan(
-                    text: 'Flutter Developer | Mobile & Web',
+                    text: 'Flutter Developer',
                     style: TextStyle(
-                      color: Colors.deepPurpleAccent,
+                      color: AppColors.accent,
                       fontSize: isMobile ? 22 : 32,
                       fontWeight: FontWeight.w600,
                     ),
@@ -68,10 +82,17 @@ class Apresentacao extends StatelessWidget {
                 maxWidth: 900,
               ),
               child: Text(
-                'Desenvolvedora Flutter especializada em aplicações mobile e web. '
-                'Experiência com arquitetura limpa, gerenciamento de estado, '
-                'integração com APIs REST e desenvolvimento de soluções '
-                'escaláveis para ambientes corporativos.',
+                'Desenvolvedora Flutter com experiência no desenvolvimento de '
+                'aplicações mobile corporativas para startups e empresas de '
+                'diversos setores, com foco em performance, segurança e '
+                'experiência do usuário. Responsável pela arquitetura de '
+                'projetos, implementação de arquitetura modular, '
+                'gerenciamento de estado com Provider e deploy nas lojas '
+                '(App Store e Google Play). Venho aplicando Inteligência '
+                'Artificial e prompt engineering no dia a dia para otimizar '
+                'fluxos de desenvolvimento e acelerar entregas com mais '
+                'qualidade. Perfil analítico, autônoma e com forte '
+                'comprometimento com boas práticas de engenharia de software.',
                 textAlign: isMobile ? TextAlign.center : TextAlign.start,
                 style: TextStyle(
                   color: Colors.white70,
@@ -90,12 +111,12 @@ class Apresentacao extends StatelessWidget {
               runSpacing: 12,
               children: [
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: onVerProjetosTap,
                   style: AppButtonTheme.primary(),
                   child: const Text('Ver Projetos'),
                 ),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: _downloadCv,
                   style: AppButtonTheme.secondary(),
                   child: const Text('Baixar CV'),
                 ),
@@ -114,8 +135,8 @@ class Apresentacao extends StatelessWidget {
               padding: EdgeInsets.only(
                 left: isMobile ? 24 : 80,
                 right: isMobile ? 24 : 80,
-                top: isMobile ? 48 : 90,
-                bottom: isMobile ? 48 : 80,
+                top: isMobile ? 40 : 64,
+                bottom: isMobile ? 8 : 12,
               ),
               child: isMobile
                   ? content
@@ -126,9 +147,7 @@ class Apresentacao extends StatelessWidget {
                           flex: 7,
                           child: content,
                         ),
-
                         const SizedBox(width: 40),
-
                         Expanded(
                           flex: 5,
                           child: Align(
